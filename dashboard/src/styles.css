@@ -32,6 +32,12 @@ body {
   line-height: 1.45;
 }
 
+header,
+main {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
 header {
   display: flex;
   align-items: center;
