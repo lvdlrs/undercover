@@ -32,3 +32,11 @@ it("follows the route", async () => {
   });
   expect(await screen.findByText("Page not found.")).toBeDefined();
 });
+
+it("opens a claim", async () => {
+  render(<App />);
+  act(() => {
+    window.location.hash = "#/claims/CLM-1001";
+  });
+  expect(await screen.findByText("Could not load this claim.")).toBeDefined();
+});

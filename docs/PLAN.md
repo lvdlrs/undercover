@@ -129,12 +129,12 @@ Builds the claim page: the claim in full, the decision and the live steps, and t
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes at 80% coverage, with tests for each panel and for the sign-off call (fetch stubbed)
-- [ ] In the Playwright MCP browser, `#/claims/CLM-1001` shows the story, three items, the documents and the policy
-- [ ] After `curl` adds steps to an `in_progress` claim, they appear on the page within 2 seconds without a reload
-- [ ] After `curl` records an approval of $1,250, the page shows "Waiting for sign-off", the payout, and the sign-off controls; the payment shows as not made
-- [ ] Choosing Dana Whitfield and clicking Sign off shows the claim as decided, paid $1,250.00, signed off by Dana Whitfield
-- [ ] A declined claim shows its reason and policy section and no sign-off controls
+- [x] `npm run check:ts` passes at 80% coverage, with tests for each panel and for the sign-off call (fetch stubbed)
+- [x] In the Playwright MCP browser, `#/claims/CLM-1001` shows the story, three items, the documents and the policy
+- [x] After `curl` adds steps to an `in_progress` claim, they appear on the page within 2 seconds without a reload
+- [x] After `curl` records an approval of $1,250, the page shows "Waiting for sign-off", the payout, and the sign-off controls; the payment shows as not made
+- [x] Choosing Dana Whitfield and clicking Sign off shows the claim as decided, paid $1,250.00, signed off by Dana Whitfield
+- [x] A declined claim shows its reason and policy section and no sign-off controls
 
 ## Phase 6: end to end, documents and the final check
 

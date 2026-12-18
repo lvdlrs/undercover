@@ -145,3 +145,50 @@ pre {
   background: #06d6a0;
   color: #073b4c;
 }
+
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 1rem;
+}
+
+ol,
+ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+.signoff {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+select,
+button {
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+}
+
+button {
+  background: #06d6a0;
+  color: #073b4c;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

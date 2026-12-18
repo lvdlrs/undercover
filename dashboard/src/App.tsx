@@ -1,3 +1,4 @@
+import { ClaimPage } from "./ClaimPage";
 import { Instructions } from "./Instructions";
 import { useHash } from "./hooks";
 import { Queue } from "./Queue";
@@ -5,6 +6,8 @@ import { Queue } from "./Queue";
 function Page({ hash }: Readonly<{ hash: string }>) {
   if (hash === "" || hash === "#/") return <Queue />;
   if (hash === "#/instructions") return <Instructions />;
+  const claim = /^#\/claims\/([^/]+)$/.exec(hash);
+  if (claim) return <ClaimPage claimId={claim[1]} />;
   return <p>Page not found.</p>;
 }
 
