@@ -111,12 +111,12 @@ Builds the shell and the first two screens, in the brand. The queue is the page 
 
 Success criteria:
 
-- [ ] `npm run check:ts` passes, including vitest at 80% coverage, with tests for the queue, the chips, the money format, the instructions page and the route
-- [ ] With the dev servers running, the Playwright MCP browser shows the queue with 25 claims, each `Waiting`
-- [ ] After `curl` starts CLM-1001, the queue shows it `In progress` within 3 seconds without a reload
-- [ ] The Instructions page shows the text and has no edit control
-- [ ] A screenshot in light mode and one in dark mode (browser color scheme emulated) use the brand backgrounds `#F0F4F5` and `#04232E`, and the chips are readable
-- [ ] The panels are rounded with no outline, and there are no one-edge borders or thin lines across the top, as the brand says
+- [x] `npm run check:ts` passes, including vitest at 80% coverage, with tests for the queue, the chips, the money format, the instructions page and the route
+- [x] With the dev servers running, the Playwright MCP browser shows the queue with 25 claims, each `Waiting`
+- [x] After `curl` starts CLM-1001, the queue shows it `In progress` within 3 seconds without a reload
+- [x] The Instructions page shows the text and has no edit control
+- [x] A screenshot in light mode and one in dark mode (browser color scheme emulated) use the brand backgrounds `#F0F4F5` and `#04232E`, and the chips are readable
+- [x] The panels are rounded with no outline, and there are no one-edge borders or thin lines across the top, as the brand says
 
 ## Phase 5: dashboard, claim detail and sign-off
 

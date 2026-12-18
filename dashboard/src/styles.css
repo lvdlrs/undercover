@@ -1,0 +1,147 @@
+:root {
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --ink: #073b4c;
+  --tint: rgb(7 59 76 / 5%);
+  --link: #118ab2;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #04232e;
+    --panel: #000000;
+    --ink: #cdd8db;
+    --tint: rgb(205 216 219 / 8%);
+    --link: #5cc4e4;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 2rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  background: #06d6a0;
+  color: #073b4c;
+}
+
+a {
+  color: var(--link);
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  padding: 0 2rem 2rem;
+}
+
+.panel {
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.note {
+  margin-top: -0.5rem;
+  opacity: 0.7;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--tint);
+}
+
+.num {
+  text-align: right;
+}
+
+.mono {
+  white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.chip-waiting {
+  background: #ffc145;
+  color: #073b4c;
+}
+
+.chip-in_progress {
+  background: #118ab2;
+  color: #ffffff;
+}
+
+.chip-waiting_for_sign_off {
+  background: #f78c6b;
+  color: #073b4c;
+}
+
+.chip-decided {
+  background: #06d6a0;
+  color: #073b4c;
+}
