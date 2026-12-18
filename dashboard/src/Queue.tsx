@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { type ClaimSummary, getJson, type Status } from "./api";
 import { claimType, day, money, STATUS_LABELS, VERDICT_LABELS } from "./format";
 import { usePolling } from "./hooks";
+import { Pager } from "./Pager";
 import { StatusChip } from "./StatusChip";
 
 const STATUSES = Object.keys(STATUS_LABELS) as Status[];
@@ -24,12 +26,17 @@ const loadQueue = () => getJson<ClaimSummary[]>("/api/claims");
 
 export function Queue() {
   const { data: claims, failed } = usePolling(loadQueue, 3000, "queue");
+  const [page, setPage] = useState(1);
+  const [perPage, setPerPage] = useState(10);
 
   if (!claims) {
     return (
       <p>{failed ? "The backend is not responding." : "Loading claims."}</p>
     );
   }
+  const pages = Math.max(1, Math.ceil(claims.length / perPage));
+  const current = Math.min(page, pages);
+  const shown = claims.slice((current - 1) * perPage, current * perPage);
   return (
     <>
       <h2 className="page-title">Claims queue</h2>
@@ -50,7 +57,7 @@ export function Queue() {
             </tr>
           </thead>
           <tbody>
-            {claims.map((claim) => (
+            {shown.map((claim) => (
               <tr key={claim.claim_id}>
                 <td className="mono">
                   <a href={`#/claims/${claim.claim_id}`}>{claim.claim_id}</a>
@@ -73,6 +80,16 @@ export function Queue() {
             ))}
           </tbody>
         </table>
+        <Pager
+          total={claims.length}
+          page={current}
+          perPage={perPage}
+          onPage={setPage}
+          onPerPage={(size) => {
+            setPerPage(size);
+            setPage(1);
+          }}
+        />
       </section>
     </>
   );

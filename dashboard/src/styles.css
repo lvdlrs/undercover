@@ -178,6 +178,34 @@ main {
   font-size: 1.5rem;
 }
 
+/* Pagination */
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+  padding: 0 0.6rem;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pager button {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.pager select {
+  background: var(--tint);
+  color: var(--ink);
+}
+
 /* Tables */
 
 table {

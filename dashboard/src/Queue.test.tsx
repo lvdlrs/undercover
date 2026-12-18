@@ -1,4 +1,11 @@
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { ClaimSummary } from "./api";
 import { stubFetch } from "./fetch-stub";
@@ -92,6 +99,69 @@ it("counts the claims in each status", async () => {
   expect(count("In progress")).toBe("0");
   expect(count("Waiting for sign-off")).toBe("1");
   expect(count("Decided")).toBe("2");
+});
+
+function manyClaims(count: number): ClaimSummary[] {
+  return Array.from({ length: count }, (_, i) => ({
+    ...waiting,
+    claim_id: `CLM-${String(2000 + i)}`,
+  }));
+}
+
+const rows = () =>
+  within(screen.getByRole("table")).getAllByRole("row").length - 1;
+
+it("shows 10 claims a page and moves between pages", async () => {
+  stubFetch({ "/api/claims": manyClaims(12) });
+  render(<Queue />);
+  expect(await screen.findByText("Showing 1-10 of 12")).toBeDefined();
+  expect(rows()).toBe(10);
+  expect(screen.getByText("Page 1 of 2")).toBeDefined();
+  expect(screen.getByRole("button", { name: "Previous" })).toHaveProperty(
+    "disabled",
+    true,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  expect(await screen.findByText("Showing 11-12 of 12")).toBeDefined();
+  expect(rows()).toBe(2);
+  expect(screen.getByRole("link", { name: "CLM-2011" })).toBeDefined();
+  expect(screen.getByRole("button", { name: "Next" })).toHaveProperty(
+    "disabled",
+    true,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Previous" }));
+  expect(await screen.findByText("Showing 1-10 of 12")).toBeDefined();
+});
+
+it("sets the rows per page, back to page 1, and counts every claim in the tiles", async () => {
+  stubFetch({ "/api/claims": manyClaims(12) });
+  render(<Queue />);
+  await screen.findByText("Showing 1-10 of 12");
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  fireEvent.change(screen.getByLabelText("Rows per page"), {
+    target: { value: "5" },
+  });
+  expect(await screen.findByText("Showing 1-5 of 12")).toBeDefined();
+  expect(rows()).toBe(5);
+  expect(screen.getByText("Page 1 of 3")).toBeDefined();
+  fireEvent.change(screen.getByLabelText("Rows per page"), {
+    target: { value: "25" },
+  });
+  expect(await screen.findByText("Showing 1-12 of 12")).toBeDefined();
+  expect(rows()).toBe(12);
+  const tiles = within(screen.getByRole("region", { name: "Queue status" }));
+  expect(tiles.getByText("12")).toBeDefined();
+});
+
+it("stays on the last page when the queue shrinks", async () => {
+  const routes: Record<string, unknown> = { "/api/claims": manyClaims(12) };
+  stubFetch(routes);
+  render(<Queue />);
+  await screen.findByText("Showing 1-10 of 12");
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  routes["/api/claims"] = manyClaims(8);
+  await act(() => vi.advanceTimersByTimeAsync(3000));
+  expect(await screen.findByText("Showing 1-8 of 8")).toBeDefined();
 });
 
 it("says when the backend is not responding", async () => {

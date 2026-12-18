@@ -31,11 +31,27 @@ test("the queue lists every claim, all waiting", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Claims queue" }),
   ).toBeVisible();
+  await page.getByLabel("Rows per page").selectOption("25");
   await expect(page.getByRole("row")).toHaveCount(26);
   await expect(
     page.getByRole("row").getByText("Waiting", { exact: true }),
   ).toHaveCount(25);
   await expect(page.getByLabel("Queue status")).toContainText("Waiting25");
+});
+
+test("the queue pages through the claims and the page size can change", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("row")).toHaveCount(11);
+  await expect(page.getByText("Showing 1-10 of 25")).toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByText("Showing 11-20 of 25")).toBeVisible();
+  await expect(page.getByRole("link", { name: "CLM-1011" })).toBeVisible();
+  await page.getByLabel("Rows per page").selectOption("5");
+  await expect(page.getByText("Showing 1-5 of 25")).toBeVisible();
+  await expect(page.getByText("Page 1 of 5")).toBeVisible();
+  await expect(page.getByRole("row")).toHaveCount(6);
 });
 
 test("a decided claim shows its steps, decision and payment", async ({
