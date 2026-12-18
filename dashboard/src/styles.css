@@ -5,18 +5,7 @@
   --muted: rgb(7 59 76 / 62%);
   --tint: rgb(7 59 76 / 5%);
   --link: #118ab2;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #04232e;
-    --panel: #000000;
-    --ink: #cdd8db;
-    --muted: rgb(205 216 219 / 62%);
-    --tint: rgb(205 216 219 / 8%);
-    --link: #5cc4e4;
-  }
+  color-scheme: light;
 }
 
 * {
@@ -95,7 +84,8 @@ nav a {
 }
 
 nav a[aria-current="page"] {
-  background: var(--panel);
+  background: var(--ink);
+  color: #ffffff;
 }
 
 a {
