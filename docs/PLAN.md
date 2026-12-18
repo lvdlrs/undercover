@@ -91,12 +91,12 @@ Builds the UnderCover Agent on the backend's API: its instructions, tools, step 
 
 Success criteria:
 
-- [ ] `uv run pytest -q agent` passes: a stub model that reads a claim, decides and pays leaves the claim `decided` and paid, with one step per tool call
-- [ ] A stub model that approves $1,250 and tries `pay_claim` is blocked: the claim ends `waiting_for_sign_off` and unpaid
-- [ ] A test shows the system prompt is the text from `GET /api/instructions`
-- [ ] A test shows the tools can only call backend routes (no file reads, no `data/` paths) and that `data/instructions.md` does not mention `evals`
-- [ ] `uv run -m agent CLM-1001` with the stub model patched in (a test of the `__main__` function) works one claim; with no argument it works the waiting claims in order and skips any that are not `waiting`
-- [ ] `uv run ruff check`, `uv run ruff format --check` and `pyright` are clean
+- [x] `uv run pytest -q agent` passes: a stub model that reads a claim, decides and pays leaves the claim `decided` and paid, with one step per tool call
+- [x] A stub model that approves $1,250 and tries `pay_claim` is blocked: the claim ends `waiting_for_sign_off` and unpaid
+- [x] A test shows the system prompt is the text from `GET /api/instructions`
+- [x] A test shows the tools can only call backend routes (no file reads, no `data/` paths) and that `data/instructions.md` does not mention `evals`
+- [x] `uv run -m agent CLM-1001` with the stub model patched in (a test of the `__main__` function) works one claim; with no argument it works the waiting claims in order and skips any that are not `waiting`
+- [x] `uv run ruff check`, `uv run ruff format --check` and `pyright` are clean
 - [ ] With your go-ahead (it spends API credit): `uv run -m agent CLM-1001` against the real model leaves CLM-1001 decided with a reason, a policy section and a step log, shown by `GET /api/claims/CLM-1001`
 
 ## Phase 4: dashboard, queue and instructions
