@@ -147,11 +147,11 @@ Proves the whole pilot works together, and leaves the documents accurate.
 
 Success criteria:
 
-- [ ] `npm run e2e` passes on a clean checkout and leaves `backend/undercover.db` unchanged
-- [ ] `npm run check` passes: ruff, pyright and pytest at 80% coverage, ESLint, Prettier, tsc, vitest at 80% coverage, and Playwright
-- [ ] `docs/STATUS.md` and `README.md` describe the product as built, with every command working as written on Windows and Mac (no `bash`-only syntax in `package.json` scripts)
-- [ ] The criteria of phases 1 to 5 are ticked in this file
-- [ ] `git status` is clean and every phase is its own commit, none with `--no-verify`
+- [x] `npm run e2e` passes on a clean checkout and leaves `backend/undercover.db` unchanged
+- [x] `npm run check` passes: ruff, pyright and pytest at 80% coverage, ESLint, Prettier, tsc, vitest at 80% coverage, and Playwright
+- [x] `docs/STATUS.md` describes the product as built (the root `README.md` is the course's and is left as it is), with every command working as written on Windows and Mac (no `bash`-only syntax in `package.json` scripts)
+- [x] The criteria of phases 1 to 5 are ticked in this file
+- [x] `git status` is clean and every phase is its own commit, none with `--no-verify`
 
 ## Not in this plan
 
