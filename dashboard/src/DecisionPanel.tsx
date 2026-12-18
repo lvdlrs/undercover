@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from "react";
 import { type Claim, getJson, type Handler, postJson } from "./api";
 import { Facts } from "./Facts";
-import { money, VERDICT_LABELS, when } from "./format";
+import { money, when } from "./format";
 import { usePolling } from "./hooks";
 
 const loadHandlers = () => getJson<Handler[]>("/api/handlers");
@@ -68,8 +68,6 @@ export function DecisionPanel({
     paid = `Paid ${money(payment.amount)} on ${when(payment.paid_at)}`;
   else if (decision.decision === "approve") paid = "Not paid yet.";
   const rows: [string, ReactNode][] = [
-    ["Decision", <strong>{VERDICT_LABELS[decision.decision]}</strong>],
-    ["Payout", <span className="mono">{money(decision.payout)}</span>],
     ["Policy section", decision.policy_section],
     ["Payment", paid],
   ];
@@ -82,8 +80,8 @@ export function DecisionPanel({
   return (
     <section className="panel">
       <h2>Decision</h2>
-      <Facts rows={rows} />
       <p className="reason">{decision.reason}</p>
+      <Facts rows={rows} />
       {claim.status === "waiting_for_sign_off" && (
         <SignOffForm claimId={claim.claim_id} onDone={onSignedOff} />
       )}

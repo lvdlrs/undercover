@@ -15,15 +15,9 @@ export function ClaimPanel({ claim }: Readonly<{ claim: Claim }>) {
       <h2>Claim</h2>
       <Facts
         rows={[
-          ["Type", claimType(claim.claim_type)],
           [
             "Incident",
             `${day(claim.incident_date)}, ${claim.incident_location}`,
-          ],
-          ["Filed", day(claim.submitted_on)],
-          [
-            "Claimed",
-            <span className="mono">{money(claim.amount_claimed)}</span>,
           ],
         ]}
       />
@@ -49,7 +43,7 @@ export function ClaimPanel({ claim }: Readonly<{ claim: Claim }>) {
         {claim.documents.map((doc) => (
           <article key={doc.name}>
             <strong>{doc.name}</strong>{" "}
-            <span className="mono note">{doc.type}</span>
+            <span className="doc-type mono">{doc.type}</span>
             <p>{doc.content}</p>
           </article>
         ))}
