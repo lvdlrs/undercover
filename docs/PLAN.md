@@ -70,15 +70,15 @@ Builds the write operations. The rule is enforced here, in the backend, because 
 
 Success criteria:
 
-- [ ] `uv run pytest -q backend` passes, with a test for each status change and each rejection above
-- [ ] Approve $420 then pay $420: the claim is `decided` and paid
-- [ ] Approve $1,250 and the claim becomes `waiting_for_sign_off`; `pay_claim` for $1,250 returns 409 and nothing is paid
-- [ ] Approve exactly $1,000: `decided`, and `pay_claim` succeeds without sign-off
-- [ ] Sign off $1,250 as HND-01: the claim becomes `decided`, is paid $1,250, and shows who signed off and when
-- [ ] Decline and refer end `decided`, payout 0, and `pay_claim` on them is refused
-- [ ] Starting a claim twice returns 409 the second time
-- [ ] Steps come back oldest first, each with a timestamp
-- [ ] With `uv run -m uvicorn backend.main:app`, the same sequence works by `curl` against a real server (shown in the phase's commit message or STATUS)
+- [x] `uv run pytest -q backend` passes, with a test for each status change and each rejection above
+- [x] Approve $420 then pay $420: the claim is `decided` and paid
+- [x] Approve $1,250 and the claim becomes `waiting_for_sign_off`; `pay_claim` for $1,250 returns 409 and nothing is paid
+- [x] Approve exactly $1,000: `decided`, and `pay_claim` succeeds without sign-off
+- [x] Sign off $1,250 as HND-01: the claim becomes `decided`, is paid $1,250, and shows who signed off and when
+- [x] Decline and refer end `decided`, payout 0, and `pay_claim` on them is refused
+- [x] Starting a claim twice returns 409 the second time
+- [x] Steps come back oldest first, each with a timestamp
+- [x] With `uv run -m uvicorn backend.main:app`, the same sequence works by `curl` against a real server (shown in the phase's commit message or STATUS)
 
 ## Phase 3: the agent
 

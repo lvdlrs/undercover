@@ -4,7 +4,7 @@ The pilot is being built phase by phase from `docs/PLAN.md`.
 
 ## Built
 
-- `backend/`: FastAPI and SQLite. The read API: `list_claims`, `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `get_instructions`, `list_handlers`, `list_steps` and `health`. The database is `backend/undercover.db` (override with `UNDERCOVER_DB`), seeded from `data/` on first use.
+- `backend/`: FastAPI and SQLite. The read API: `list_claims`, `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `get_instructions`, `list_handlers`, `list_steps` and `health`, and the workflow: `start_claim`, `add_step`, `decide_claim`, `pay_claim` and `sign_off_claim`. A payout over the limit in `data/company.json` ($1,000) waits for a sign-off, and `pay_claim` refuses it until then. The database is `backend/undercover.db` (override with `UNDERCOVER_DB`), seeded from `data/` on first use.
 - `agent/`: still the skeleton, one tool that calls the health route.
 - `dashboard/`: still the skeleton, one page that shows whether the backend is up.
 - `e2e/`: one test of that page.
