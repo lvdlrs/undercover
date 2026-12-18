@@ -88,11 +88,17 @@ def health() -> dict[str, str]:
 def list_claims(db: Db) -> list[ClaimSummary]:
     """List the claims queue in claim order."""
     rows = db.execute(CLAIM_QUERY + "ORDER BY c.claim_id").fetchall()
+    names = dict(
+        db.execute(
+            "SELECT customer_id, json_extract(body, '$.name') FROM customers"
+        ).fetchall()
+    )
     summaries = []
     for row in rows:
         claim = to_claim(row)
         summaries.append(
             ClaimSummary(
+                customer_name=names[claim.customer_id],
                 **claim.model_dump(
                     include={
                         "claim_id",

@@ -28,14 +28,14 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
         <span className="mono">{claim.claim_id}</span> {claim.summary}{" "}
         <StatusChip status={claim.status} />
       </h2>
-      <div className="cols">
-        <DecisionPanel claim={claim} onSignedOff={reload} />
-        <StepsPanel claimId={claimId} />
-      </div>
-      <ClaimPanel claim={claim} />
-      <div className="cols">
-        <PolicyPanel policyId={claim.policy_id} />
-        <HistoryPanel customerId={claim.customer_id} />
+      <div className="layout">
+        <ClaimPanel claim={claim} />
+        <div className="side">
+          <DecisionPanel claim={claim} onSignedOff={reload} />
+          <StepsPanel claimId={claimId} />
+          <PolicyPanel policyId={claim.policy_id} />
+          <HistoryPanel customerId={claim.customer_id} />
+        </div>
       </div>
     </>
   );

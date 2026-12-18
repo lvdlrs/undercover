@@ -5,20 +5,32 @@ import {
   type PreviousClaim,
   type Step,
 } from "./api";
-import { claimType, money, when } from "./format";
+import { Facts } from "./Facts";
+import { claimType, day, money, when } from "./format";
 import { usePolling } from "./hooks";
 
 export function ClaimPanel({ claim }: Readonly<{ claim: Claim }>) {
   return (
     <section className="panel">
       <h2>Claim</h2>
-      <p>
-        {claimType(claim.claim_type)}, {claim.incident_location}. Happened{" "}
-        {claim.incident_date}, filed {claim.submitted_on}.
-      </p>
-      <p>{claim.story}</p>
+      <Facts
+        rows={[
+          ["Type", claimType(claim.claim_type)],
+          [
+            "Incident",
+            `${day(claim.incident_date)}, ${claim.incident_location}`,
+          ],
+          ["Filed", day(claim.submitted_on)],
+          [
+            "Claimed",
+            <span className="mono">{money(claim.amount_claimed)}</span>,
+          ],
+        ]}
+      />
+      <h3>Customer&apos;s story</h3>
+      <p className="story">{claim.story}</p>
       <h3>Items claimed</h3>
-      <table>
+      <table className="items">
         <tbody>
           {claim.items.map((item) => (
             <tr key={item.description}>
@@ -26,22 +38,22 @@ export function ClaimPanel({ claim }: Readonly<{ claim: Claim }>) {
               <td className="num mono">{money(item.amount)}</td>
             </tr>
           ))}
-          <tr>
-            <td>
-              <strong>Total claimed</strong>
-            </td>
+          <tr className="total">
+            <td>Total claimed</td>
             <td className="num mono">{money(claim.amount_claimed)}</td>
           </tr>
         </tbody>
       </table>
       <h3>Documents</h3>
-      {claim.documents.map((doc) => (
-        <article key={doc.name}>
-          <strong>{doc.name}</strong>{" "}
-          <span className="mono note">{doc.type}</span>
-          <p>{doc.content}</p>
-        </article>
-      ))}
+      <div className="docs">
+        {claim.documents.map((doc) => (
+          <article key={doc.name}>
+            <strong>{doc.name}</strong>{" "}
+            <span className="mono note">{doc.type}</span>
+            <p>{doc.content}</p>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
@@ -56,11 +68,11 @@ export function StepsPanel({ claimId }: Readonly<{ claimId: string }>) {
     <section className="panel">
       <h2>What the agent did</h2>
       {steps?.length === 0 && <p>No steps yet.</p>}
-      <ol>
+      <ol className="steps">
         {steps?.map((step) => (
           <li key={step.created_at + step.text}>
-            <span className="mono note">{when(step.created_at)}</span>{" "}
             {step.text}
+            <span className="mono note">{when(step.created_at)}</span>
           </li>
         ))}
       </ol>
@@ -75,21 +87,27 @@ export function PolicyPanel({ policyId }: Readonly<{ policyId: string }>) {
     policyId,
   );
   if (!policy) return null;
-  const addOns = policy.add_ons.map(claimType).join(", ") || "none";
   return (
     <section className="panel">
       <h2>Policy</h2>
-      <p>
-        <span className="mono">{policy.policy_id}</span>,{" "}
-        {claimType(policy.plan)} plan, bought {policy.purchased_on}.
-      </p>
-      <p>Add-ons: {addOns}.</p>
-      <p>
-        Trip to {policy.trip.destination}, {policy.trip.departs_on} to{" "}
-        {policy.trip.returns_on}, cost{" "}
-        <span className="mono">{money(policy.trip.trip_cost)}</span>.
-      </p>
-      <p>Travelers: {policy.travelers.join(", ")}.</p>
+      <Facts
+        rows={[
+          ["Policy", <span className="mono">{policy.policy_id}</span>],
+          ["Plan", claimType(policy.plan)],
+          ["Add-ons", policy.add_ons.map(claimType).join(", ") || "None"],
+          ["Bought", day(policy.purchased_on)],
+          ["Trip", policy.trip.destination],
+          [
+            "Dates",
+            `${day(policy.trip.departs_on)} to ${day(policy.trip.returns_on)}`,
+          ],
+          [
+            "Trip cost",
+            <span className="mono">{money(policy.trip.trip_cost)}</span>,
+          ],
+          ["Travelers", policy.travelers.join(", ")],
+        ]}
+      />
     </section>
   );
 }
@@ -105,12 +123,14 @@ export function HistoryPanel({ customerId }: Readonly<{ customerId: string }>) {
     <section className="panel">
       <h2>Earlier claims</h2>
       {history.length === 0 && <p>No earlier claims.</p>}
-      <ul>
+      <ul className="history">
         {history.map((past) => (
           <li key={past.claim_id}>
-            <span className="mono">{past.claim_id}</span>, {past.filed_on}:{" "}
-            {past.summary}. {claimType(past.outcome)},{" "}
-            <span className="mono">{money(past.amount_paid)}</span>.
+            <span className="mono">{past.claim_id}</span> {past.summary}
+            <span className="note">
+              {day(past.filed_on)}, {claimType(past.outcome)},{" "}
+              <span className="mono">{money(past.amount_paid)}</span>
+            </span>
           </li>
         ))}
       </ul>

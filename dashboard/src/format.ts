@@ -33,3 +33,10 @@ export function when(iso: string): string {
     timeStyle: "medium",
   });
 }
+
+export function day(isoDate: string): string {
+  const [year, month, date] = isoDate.split("-").map(Number);
+  return new Date(year, month - 1, date).toLocaleDateString("en-US", {
+    dateStyle: "medium",
+  });
+}

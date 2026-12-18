@@ -41,6 +41,7 @@ class SignOff(BaseModel):
 
 class ClaimSummary(BaseModel):
     claim_id: str
+    customer_name: str
     claim_type: str
     summary: str
     submitted_on: str

@@ -121,12 +121,13 @@ it("shows the claim in full, with no decision yet", async () => {
     await screen.findByText("My flight was canceled by Meridian Air."),
   ).toBeDefined();
   expect(screen.getByText("Airport hotel")).toBeDefined();
-  expect(screen.getByText("$325.00")).toBeDefined();
+  expect(screen.getAllByText("$325.00")).toHaveLength(2);
   expect(screen.getByText("Paid $245.00 in full.")).toBeDefined();
-  expect(await screen.findByText(/Trip to Rome, Italy/)).toBeDefined();
-  expect(screen.getByText(/Add-ons: Electronics plus/)).toBeDefined();
+  expect(await screen.findByText("Rome, Italy")).toBeDefined();
+  expect(screen.getByText("Jun 10, 2026 to Jun 18, 2026")).toBeDefined();
+  expect(screen.getByText("Electronics plus")).toBeDefined();
   expect(
-    await screen.findByText("Bag arrived 30 hours late.", { exact: false }),
+    await screen.findByText("Bag arrived 30 hours late", { exact: false }),
   ).toBeDefined();
   expect(screen.getByText("No decision yet.")).toBeDefined();
   expect(screen.getByText("No steps yet.")).toBeDefined();
@@ -157,8 +158,8 @@ it("lets a handler sign off a payout over the limit", async () => {
   });
   routes["/api/claims/CLM-1001"] = signedOff;
   fireEvent.click(screen.getByRole("button", { name: "Sign off" }));
-  expect(await screen.findByText(/Signed off by Dana Whitfield/)).toBeDefined();
-  expect(screen.getByText(/^Paid\s+on/)).toBeDefined();
+  expect(await screen.findByText(/^Dana Whitfield, /)).toBeDefined();
+  expect(screen.getByText(/^Paid \$1,250\.00 on/)).toBeDefined();
   expect(screen.queryByRole("button", { name: "Sign off" })).toBeNull();
   const post = fetchStub.mock.calls.find(([path]) =>
     path.endsWith("/sign-off"),
@@ -195,7 +196,7 @@ it("shows a decline with its reason and no sign-off controls", async () => {
   render(<ClaimPage claimId="CLM-1001" />);
   expect(await screen.findByText("Outside the trip.")).toBeDefined();
   expect(screen.getByText("Declined")).toBeDefined();
-  expect(screen.getByText("Policy section: 3. Trip Delay")).toBeDefined();
+  expect(screen.getByText("3. Trip Delay")).toBeDefined();
   expect(screen.queryByRole("button")).toBeNull();
   expect(screen.queryByText("Not paid yet.")).toBeNull();
 });

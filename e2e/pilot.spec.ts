@@ -32,7 +32,10 @@ test("the queue lists every claim, all waiting", async ({ page }) => {
     page.getByRole("heading", { name: "Claims queue" }),
   ).toBeVisible();
   await expect(page.getByRole("row")).toHaveCount(26);
-  await expect(page.getByText("Waiting", { exact: true })).toHaveCount(25);
+  await expect(
+    page.getByRole("row").getByText("Waiting", { exact: true }),
+  ).toHaveCount(25);
+  await expect(page.getByLabel("Queue status")).toContainText("25Claims");
 });
 
 test("a decided claim shows its steps, decision and payment", async ({
@@ -67,7 +70,7 @@ test("a payout over $1,000 waits for a handler's sign-off", async ({
   await expect(page.getByText("Not paid yet.")).toBeVisible();
   await page.getByRole("combobox").selectOption({ label: "Dana Whitfield" });
   await page.getByRole("button", { name: "Sign off" }).click();
-  await expect(page.getByText(/Signed off by Dana Whitfield/)).toBeVisible();
+  await expect(page.getByText(/^Dana Whitfield, /)).toBeVisible();
   await expect(page.getByText(/^Paid \$1,250\.00 on/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign off" })).toHaveCount(0);
 });

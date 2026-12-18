@@ -16,6 +16,7 @@ def test_queue_is_25_waiting_claims_in_order():
     assert len(claims) == 25
     assert ids == sorted(ids)
     assert {c["status"] for c in claims} == {"waiting"}
+    assert claims[0]["customer_name"] == "Maya Patel"
     assert claims[0]["decision"] is None
     assert claims[0]["payout"] is None
 

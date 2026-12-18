@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { type Claim, getJson, type Handler, postJson } from "./api";
+import { Facts } from "./Facts";
 import { money, VERDICT_LABELS, when } from "./format";
 import { usePolling } from "./hooks";
 
@@ -62,27 +63,27 @@ export function DecisionPanel({
       </section>
     );
   }
+  let paid = "Not paid";
+  if (payment)
+    paid = `Paid ${money(payment.amount)} on ${when(payment.paid_at)}`;
+  else if (decision.decision === "approve") paid = "Not paid yet.";
+  const rows: [string, ReactNode][] = [
+    ["Decision", <strong>{VERDICT_LABELS[decision.decision]}</strong>],
+    ["Payout", <span className="mono">{money(decision.payout)}</span>],
+    ["Policy section", decision.policy_section],
+    ["Payment", paid],
+  ];
+  if (signOff) {
+    rows.push([
+      "Sign-off",
+      `${signOff.handler_name}, ${when(signOff.signed_off_at)}`,
+    ]);
+  }
   return (
     <section className="panel">
       <h2>Decision</h2>
-      <p>
-        <strong>{VERDICT_LABELS[decision.decision]}</strong>, payout{" "}
-        <span className="mono">{money(decision.payout)}</span>
-      </p>
-      <p>{decision.reason}</p>
-      <p className="note">Policy section: {decision.policy_section}</p>
-      {payment && (
-        <p>
-          Paid <span className="mono">{money(payment.amount)}</span> on{" "}
-          {when(payment.paid_at)}.
-        </p>
-      )}
-      {!payment && decision.decision === "approve" && <p>Not paid yet.</p>}
-      {signOff && (
-        <p>
-          Signed off by {signOff.handler_name} on {when(signOff.signed_off_at)}.
-        </p>
-      )}
+      <Facts rows={rows} />
+      <p className="reason">{decision.reason}</p>
       {claim.status === "waiting_for_sign_off" && (
         <SignOffForm claimId={claim.claim_id} onDone={onSignedOff} />
       )}
