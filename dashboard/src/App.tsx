@@ -16,7 +16,9 @@ export function App() {
   return (
     <>
       <header>
-        <h1>UnderCover</h1>
+        <h1>
+          UnderCover <span className="tagline">claims pilot</span>
+        </h1>
         <nav>
           <a
             href="#/"

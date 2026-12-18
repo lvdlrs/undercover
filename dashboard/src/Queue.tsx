@@ -8,16 +8,12 @@ const STATUSES = Object.keys(STATUS_LABELS) as Status[];
 function QueueStatus({ claims }: Readonly<{ claims: ClaimSummary[] }>) {
   return (
     <section className="tiles" aria-label="Queue status">
-      <div className="tile">
-        <span className="count mono">{claims.length}</span>
-        <span>Claims</span>
-      </div>
       {STATUSES.map((status) => (
         <div className="tile" key={status}>
+          <StatusChip status={status} />
           <span className="count mono">
             {claims.filter((claim) => claim.status === status).length}
           </span>
-          <StatusChip status={status} />
         </div>
       ))}
     </section>
@@ -36,9 +32,9 @@ export function Queue() {
   }
   return (
     <>
+      <h2 className="page-title">Claims queue</h2>
       <QueueStatus claims={claims} />
       <section className="panel">
-        <h2>Claims queue</h2>
         <table className="queue">
           <thead>
             <tr>
@@ -48,7 +44,7 @@ export function Queue() {
               <th>Summary</th>
               <th className="num">Claimed</th>
               <th>Submitted</th>
-              <th>Status</th>
+              <th>State</th>
               <th>Decision</th>
               <th className="num">Payout</th>
             </tr>
@@ -67,9 +63,11 @@ export function Queue() {
                 <td>
                   <StatusChip status={claim.status} />
                 </td>
-                <td>{claim.decision ? VERDICT_LABELS[claim.decision] : "-"}</td>
+                <td>
+                  {claim.decision ? VERDICT_LABELS[claim.decision] : null}
+                </td>
                 <td className="num mono">
-                  {claim.payout === null ? "-" : money(claim.payout)}
+                  {claim.payout === null ? null : money(claim.payout)}
                 </td>
               </tr>
             ))}

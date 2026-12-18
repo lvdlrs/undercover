@@ -10,10 +10,12 @@ export function Instructions() {
     return <p>{failed ? "The backend is not responding." : "Loading."}</p>;
   }
   return (
-    <section className="panel">
-      <h2>Agent instructions</h2>
-      <p className="note">Read only.</p>
-      <pre>{text}</pre>
-    </section>
+    <>
+      <h2 className="page-title">Agent instructions</h2>
+      <section className="panel">
+        <p className="note">Read only.</p>
+        <pre>{text}</pre>
+      </section>
+    </>
   );
 }

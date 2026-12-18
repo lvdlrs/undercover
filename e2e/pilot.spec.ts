@@ -35,7 +35,7 @@ test("the queue lists every claim, all waiting", async ({ page }) => {
   await expect(
     page.getByRole("row").getByText("Waiting", { exact: true }),
   ).toHaveCount(25);
-  await expect(page.getByLabel("Queue status")).toContainText("25Claims");
+  await expect(page.getByLabel("Queue status")).toContainText("Waiting25");
 });
 
 test("a decided claim shows its steps, decision and payment", async ({

@@ -41,13 +41,27 @@ main {
 header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.25rem;
-  padding: 0.6rem 1.25rem;
+  padding: 0.9rem 1.25rem;
 }
 
 h1 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
+}
+
+.tagline {
+  font-family: "Instrument Serif", serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.page-title {
+  margin: 0.25rem 0 0;
+  font-size: 1.6rem;
 }
 
 h2 {
@@ -81,8 +95,7 @@ nav a {
 }
 
 nav a[aria-current="page"] {
-  background: #06d6a0;
-  color: #073b4c;
+  background: var(--panel);
 }
 
 a {
@@ -97,7 +110,7 @@ main {
 
 .panel {
   padding: 0.9rem 1.1rem;
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--panel);
 }
 
@@ -123,14 +136,13 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.6rem 1rem;
-  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
   background: var(--panel);
 }
 
 .count {
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.5rem;
 }
 
 /* Tables */
@@ -142,10 +154,8 @@ table {
 
 th {
   text-align: left;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -154,8 +164,16 @@ td {
   padding: 0.3rem 0.6rem;
 }
 
-tbody tr:nth-child(even) {
+tbody tr:nth-child(odd) td {
   background: var(--tint);
+}
+
+tbody td:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+tbody td:last-child {
+  border-radius: 0 8px 8px 0;
 }
 
 .num {
@@ -259,20 +277,20 @@ pre {
 
 .chip {
   display: inline-block;
-  padding: 0 0.6rem;
+  padding: 0.05rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
 .chip-waiting {
-  background: #ffc145;
-  color: #073b4c;
+  background: #118ab2;
+  color: #ffffff;
 }
 
 .chip-in_progress {
-  background: #118ab2;
-  color: #ffffff;
+  background: #ffc145;
+  color: #073b4c;
 }
 
 .chip-waiting_for_sign_off {

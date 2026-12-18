@@ -88,7 +88,6 @@ it("counts the claims in each status", async () => {
   );
   const count = (label: string) =>
     status.getByText(label).parentElement?.querySelector(".count")?.textContent;
-  expect(count("Claims")).toBe("4");
   expect(count("Waiting")).toBe("1");
   expect(count("In progress")).toBe("0");
   expect(count("Waiting for sign-off")).toBe("1");
